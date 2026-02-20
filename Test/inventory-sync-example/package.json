@@ -1,0 +1,24 @@
+{
+  "name": "inventory-sync-example",
+  "version": "1.0.0",
+  "description": "Inventory Sync Example Task - UIF automation following 3-Phase Process and 4-Step Protocol",
+  "main": "inventory_sync.js",
+  "scripts": {
+    "start": "node inventory_sync.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "uif",
+    "automation",
+    "inventory",
+    "sync"
+  ],
+  "author": "Operations Team",
+  "license": "ISC",
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.490.0",
+    "pg": "^8.11.3",
+    "redis": "^4.6.12",
+    "csv-parse": "^5.5.3"
+  }
+}
