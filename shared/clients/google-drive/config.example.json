@@ -1,0 +1,10 @@
+{
+  "tokens": {
+    "test": "~/.{project_name}/tokens/test_token.json",
+    "production": "~/.{project_name}/tokens/production_token.json"
+  },
+  "folder_ids": {
+    "test": "YOUR_TEST_DRIVE_FOLDER_ID",
+    "production": "YOUR_PRODUCTION_DRIVE_FOLDER_ID"
+  }
+}

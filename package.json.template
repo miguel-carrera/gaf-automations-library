@@ -1,0 +1,21 @@
+{
+  "name": "[LIBRARY_NAME]",
+  "version": "[VERSION]",
+  "description": "[DESCRIPTION]",
+  "private": true,
+  "type": "module",
+  "scripts": {
+  },
+  "keywords": [
+    "[KEYWORD_1]",
+    "[KEYWORD_2]",
+    "automation"
+  ],
+  "license": "[LICENSE]",
+  "dependencies": {
+    "csv-parse": "^6.1.0",
+    "date-fns": "^4.1.0",
+    "googleapis": "^144.0.0",
+    "open": "^10.0.0"
+  }
+}

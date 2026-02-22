@@ -1,0 +1,47 @@
+# uif-automations-library
+
+**The Hands (Data Plane) of the Unified Intelligence Framework (UIF).**
+
+This repository contains the execution scripts and connectors that run UIF automations. It works in tandem with **uif-core-knowledge** (the Brain), which defines the rules, schemas, and storage mappings.
+
+## Build vs. Run: No Runtime Dependency on core-knowledge
+
+- **Build time**: When *building* an automation, use uif-core-knowledge as the source of truth. Consult storage-map, data-dictionary, schemas, env-reference, and templates. This is required for correct implementation.
+- **Run time**: The uif-automations-library must be able to **run any automation without needing uif-core-knowledge**. Each task folder must be self-contained for execution. Connection details come from environment variables (set per env-reference). Do not import, read, or reference uif-core-knowledge files at runtime.
+
+## Root folder structure
+
+The root of `uif-automations-library` must contain **only** these four folders. No other root-level directories are permitted.
+
+| Folder | Purpose |
+|--------|---------|
+| **Production** | Production environment. Contains validated automations deployed from Test. Tasks run against live data. |
+| **Test** | Development and validation environment. New automations are created and tested here before deployment. |
+| **logs** | Local storage for automation run logs. Automations write execution logs here (or to the path configured in `AUTOMATION_LOG_DIR`). |
+| **shared** | Shared code, utilities, and clients used across automations (e.g., storage connectors, common helpers). Import from here; avoid duplicating code per task. |
+
+### Structure overview
+
+```
+uif-automations-library/
+├── Production/          # Deployed, active automations
+│   └── {task_id}/
+├── Test/                # Development & validation
+│   └── {task_id}/
+├── logs/                # Run logs (local)
+└── shared/              # Shared utilities & clients
+```
+
+Each task lives in `Production/{task_id}/` or `Test/{task_id}/` with its own `manifest.yaml`, `task-definition.md`, and implementation files.
+
+---
+
+## For AI agents
+
+1. **Build self-contained automations**: Use uif-core-knowledge during build, but ensure the automation runs without it. No runtime reads of storage-map, schemas, or any core-knowledge files. Use env vars for all connection details.
+2. **Create new automations** in `Test/{task_id}/` only. Never create tasks directly in Production.
+3. **Shared code** belongs in `shared/`. Reference it from task implementations; do not duplicate.
+4. **Logs** should be written to `logs/` (or the path in `AUTOMATION_LOG_DIR`). See `storage-registry/data-dictionary.md` §2 in uif-core-knowledge for log format (at build time).
+5. **Deployment** is manual: copy a validated task from `Test/{task_id}/` to `Production/{task_id}/` after Phase 3 validation passes.
+
+See **uif-core-knowledge** for schemas, storage maps, task registry, and agent workflow instructions.
