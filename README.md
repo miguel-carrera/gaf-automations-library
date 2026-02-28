@@ -18,7 +18,7 @@ The root of `uif-automations-library` must contain **only** these four folders. 
 | **Production** | Production environment. Contains validated automations deployed from Test. Tasks run against live data. |
 | **Test** | Development and validation environment. New automations are created and tested here before deployment. |
 | **logs** | Local storage for automation run logs. Automations write execution logs here (or to the path configured in `AUTOMATION_LOG_DIR`). |
-| **shared** | Shared code, utilities, and clients used across automations (e.g., storage connectors, common helpers). Import from here; avoid duplicating code per task. |
+| **shared** | Shared code, utilities, and clients used across automations (e.g., storage connectors, common helpers). Import from here; avoid duplicating code per task. See [Shared libraries (definition and versioning)](../uif-core-knowledge/docs/shared-libraries.md) in uif-core-knowledge for how libraries are versioned and that **published** versioned folders (`<name>_v<n.n.n>`) are **immutable**. |
 
 ### Structure overview
 
