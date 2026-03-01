@@ -1,6 +1,6 @@
 # inventory-sync-example: Inventory Sync Example Task
 
-**TEMPLATE:** Copy this template into `uif-automations-library/test/{task_id}/task-definition.md` (for test environment) or `uif-automations-library/production/{task_id}/task-definition.md` (for production) and fill for each new task. Map STORAGE_ID and ENTITY to your project's `storage-map.yaml` and `data-dictionary.md`.
+**TEMPLATE:** Copy this template into `Test/{task_id}/task-definition.md` (for test) or `Production/{task_id}/task-definition.md` (for production), relative to the library root, and fill for each new task. Map STORAGE_ID and ENTITY to your project's `storage-map.yaml` and `data-dictionary.md`.
 
 ## 1. METADATA
 - **OWNER**: Operations Team

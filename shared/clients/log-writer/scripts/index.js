@@ -28,6 +28,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const ALLOWED_STATUSES = ["running", "success", "failed"];
 
+// Root of the automations library (folder containing shared/, Test/, Production/, logs/) — resolved by traversal, no folder name
 const LIBRARY_ROOT = path.resolve(__dirname, "..", "..", "..", "..");
 
 let _configCache = null;

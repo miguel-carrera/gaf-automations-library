@@ -99,7 +99,7 @@ $env:GOOGLE_OAUTH_CLIENT_SECRET = "your-client-secret"
 
 ## 6. Run the Authorization Script
 
-From the `automations-library` folder:
+From the library root (the folder that contains `shared/`, `Test/`, `Production/`, and `logs/`):
 
 ```bash
 npm install

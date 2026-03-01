@@ -5,7 +5,7 @@ RESPONSIBLE: Operations Team
 STATUS: Draft
 ---
 
-**TEMPLATE:** Copy into your automation folder in `uif-automations-library/test/{task_id}/` (for test) or `uif-automations-library/production/{task_id}/` (for production) and fill. Keep in sync with the task-definition and manifest.
+**TEMPLATE:** Copy into your automation folder in `Test/{task_id}/` (for test) or `Production/{task_id}/` (for production), relative to the library root, and fill. Keep in sync with the task-definition and manifest.
 
 # 🎯 OBJECTIVE
 Synchronize inventory levels from external data sources (Google Drive spreadsheets exported to S3) to the Unified Source of Truth (PostgreSQL relational_db) to ensure accurate stock levels across all systems. This automation eliminates manual data entry errors and ensures real-time inventory accuracy.

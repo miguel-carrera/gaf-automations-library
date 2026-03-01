@@ -1,5 +1,5 @@
 # EXAMPLE: Task manifest for inventory-sync-example automation
-# Location: uif-automations-library/Test/inventory-sync-example/manifest.yaml
+# Location: Test/inventory-sync-example/manifest.yaml (relative to library root)
 # storage_id values must match keys in storage-map.yaml.
 
 task_id: inventory-sync-example
@@ -23,7 +23,7 @@ storage_dependencies:
     access: [read, write]
 
 # Shared library clients this automation depends on.
-# Folder paths are relative to uif-automations-library/shared and may include version in the folder name
+# Folder paths are relative to shared/ and may include version in the folder name
 # (e.g. clients/google-drive-v1, clients/log-writer-v2).
 shared_dependencies:
   - name: google-drive-client

@@ -44,4 +44,4 @@ try {
 - `success` — Task completed without error
 - `failed` — Task ended with an error (include `error_message`)
 
-See `core-knowledge/schemas/allowed-values.md`.
+See `schemas/allowed-values.md` in the core-knowledge repository.
