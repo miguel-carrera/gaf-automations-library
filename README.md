@@ -20,7 +20,7 @@ The library root must contain **only** these four folders. No other root-level d
 | **Production** | Production environment. Contains validated automations deployed from Test. Tasks run against live data. |
 | **Test** | Development and validation environment. New automations are created and tested here before deployment. |
 | **logs** | Local storage for automation run logs. Automations write execution logs here (or to the path configured in `AUTOMATION_LOG_DIR`). |
-| **shared** | Shared code, utilities, and clients used across automations (e.g., storage connectors, common helpers). Import from here; avoid duplicating code per task. See the core-knowledge repository's docs (e.g. `docs/shared-libraries.md`) for how libraries are versioned and that **published** versioned folders (`<name>_v<n.n.n>`) are **immutable**. |
+| **shared** | Shared code, utilities, and clients used across automations (e.g., storage connectors, common helpers). Always import from here instead of duplicating code per task. Development happens in an unversioned folder (e.g. `google-drive/`); published versioned folders (`<name>_v<n.n.n>`) are **immutable**. See the core-knowledge repository's docs (e.g. `docs/shared-libraries.md`) for the full workflow. |
 
 ### Structure overview
 
@@ -37,6 +37,15 @@ The library root must contain **only** these four folders. No other root-level d
 Each task lives in `Production/{task_id}/` or `Test/{task_id}/` with its own `manifest.yaml`, `task-definition.md`, and implementation files.
 
 ---
+
+### Shared code (`shared/`)
+
+**shared** — Shared utilities and clients used across automations (e.g., storage connectors, common helpers). Always import from this folder instead of duplicating code in individual tasks.
+
+Published shared libraries use the `<name>_v<n.n.n>` naming convention (for example, `google-drive_v1.0.0`, `log-writer_v1.0.0`) and are **immutable once published**. Once a version is in use, do not modify its code or docs.
+
+**To change a client**, work in the unversioned development folder (e.g. `google-drive/`). When you are ready to publish a new version, follow the shared-libraries workflow in core-knowledge to create a new immutable versioned folder (e.g. `google-drive_v1.0.1`) and update any manifests/tasks to reference that version.
+
 
 ## For AI agents
 
