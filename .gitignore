@@ -1,19 +1,36 @@
-# Dependencies
+# Node.js (if any Node.js tooling is used)
 node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+.yarn/
+package-lock.json
+yarn.lock
 
-# Environment and secrets
+# Environment variables and secrets
 .env
 .env.local
 .env.*.local
 *.secret
 *.key
+*.pem
 tokens/
+secrets/
 
 # Log files (automation run logs)
 logs/
 
 # Temp work dir (runtime staging for downloads/outputs)
 work/
+
+# Local imports folder (runtime-only source files)
+imports/
+
+# Local configuration overrides
+config.local.*
+*.local.yaml
+*.local.yml
 
 # OS
 .DS_Store
