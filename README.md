@@ -1,8 +1,8 @@
 # Automations Library
 
-**The Hands (Data Plane) of the Unified Intelligence Framework (UIF).**
+**The Hands (Data Plane) of the Gitarius Automation Framework (GAF).**
 
-This repository contains the execution scripts and connectors that run UIF automations. It works in tandem with **core-knowledge** (the Brain), which defines the rules, schemas, and storage mappings. The core-knowledge folder name is project-specific.
+This repository contains the execution scripts and connectors that run GAF automations. It works in tandem with **core-knowledge** (the Brain), which defines the rules, schemas, and storage mappings. The core-knowledge folder name is project-specific.
 
 All paths in this library are relative to the library root (the folder that contains `Production/`, `Test/`, `logs/`, and `shared/`). Do not reference the library folder by name; it may differ per implementation.
 

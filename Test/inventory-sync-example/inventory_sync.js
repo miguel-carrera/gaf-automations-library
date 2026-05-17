@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Inventory Sync Example Task
- * Following UIF 4-Step Protocol:
+ * Following GAF 4-Step Protocol:
  * 1. Identify the Task (Read manifest and task-definition)
  * 2. Locate the Data (Consult storage-map.yaml)
  * 3. Understand the Entity (Use data-dictionary.md)
@@ -32,7 +32,7 @@ const TASK_NAME = 'Inventory Sync Example Task';
 function getDbConnection() {
   return new Pool({
     host: process.env.DB_HOST,
-    database: process.env.DB_NAME || 'uif_db',
+    database: process.env.DB_NAME || 'gaf_db',
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
     port: parseInt(process.env.DB_PORT || '5432', 10),
@@ -284,7 +284,7 @@ async function upsertInventoryRecords(dbPool, records) {
 }
 
 /**
- * Main execution flow following UIF 4-Step Protocol
+ * Main execution flow following GAF 4-Step Protocol
  */
 async function main() {
   const startTime = Date.now();

@@ -1,10 +1,10 @@
 # Inventory Sync Example Task
 
-This is an **example** automation task demonstrating the UIF (Unified Intelligence Framework) 3-Phase Process and 4-Step Protocol.
+This is an **example** automation task demonstrating the GAF (Gitarius Automation Framework) 3-Phase Process and 4-Step Protocol.
 
 ## Overview
 
-This task synchronizes inventory levels from external CSV files (stored in S3) to the PostgreSQL database, following the UIF framework principles.
+This task synchronizes inventory levels from external CSV files (stored in S3) to the PostgreSQL database, following the GAF framework principles.
 
 ## Files
 
@@ -49,7 +49,7 @@ Before deploying to production, ensure:
 
 ## 4-Step Protocol Implementation
 
-This script follows the UIF 4-Step Protocol:
+This script follows the GAF 4-Step Protocol:
 
 1. **Identify the Task:** Reads manifest.yaml and task-definition.md (constants at top of script)
 2. **Locate the Data:** Consults storage-map.yaml via environment variables for connection details

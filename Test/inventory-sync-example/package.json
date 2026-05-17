@@ -1,14 +1,14 @@
 {
   "name": "inventory-sync-example",
   "version": "1.0.0",
-  "description": "Inventory Sync Example Task - UIF automation following 3-Phase Process and 4-Step Protocol",
+  "description": "Inventory Sync Example Task - GAF automation following 3-Phase Process and 4-Step Protocol",
   "main": "inventory_sync.js",
   "scripts": {
     "start": "node inventory_sync.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [
-    "uif",
+    "gaf",
     "automation",
     "inventory",
     "sync"
