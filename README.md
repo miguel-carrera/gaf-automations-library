@@ -8,7 +8,7 @@ All paths in this library are relative to the library root (the folder that cont
 
 ## Build vs. Run: No Runtime Dependency on core-knowledge
 
-- **Build time**: When *building* an automation, use core-knowledge as the source of truth. Consult storage-map, data-dictionary, schemas, env-reference, and templates. This is required for correct implementation.
+- **Build time**: When *building* an automation, use core-knowledge as the source of truth. Consult storage-map, data-dictionary.yaml (generated `.md` for humans), schemas, env-reference, and templates. Governed Brain files are updated via core-knowledge `scripts/` only.
 - **Run time**: The automations library must be able to **run any automation without needing core-knowledge**. Each task folder must be self-contained for execution. Connection details come from environment variables (set per env-reference). Do not import, read, or reference core-knowledge files at runtime.
 
 ## Root folder structure
@@ -44,7 +44,9 @@ Each task lives in `Production/{task_id}/` or `Test/{task_id}/` with its own `ma
 
 Published shared libraries use the `<name>_v<n.n.n>` naming convention (for example, `google-drive_v1.0.0`, `log-writer_v1.0.0`) and are **immutable once published**. Once a version is in use, do not modify its code or docs.
 
-**To change a client**, work in the unversioned development folder (e.g. `google-drive/`). When you are ready to publish a new version, follow the shared-libraries workflow in core-knowledge to create a new immutable versioned folder (e.g. `google-drive_v1.0.1`) and update any manifests/tasks to reference that version.
+**Published in this template (v1.0.0):** `clients/google-drive_v1.0.0`, `clients/log-writer_v1.0.0` (from dev folders via `node scripts/publish-library.js` in core-knowledge). Reference these versioned paths in task `manifest.yaml` for deploy.
+
+**To change a client**, edit the unversioned dev folder (e.g. `google-drive/`), then publish a new version (`publish-library.js`) and update manifests to the new `_v*.*.*` folder.
 
 
 ## For AI agents
@@ -52,7 +54,7 @@ Published shared libraries use the `<name>_v<n.n.n>` naming convention (for exam
 1. **Build self-contained automations**: Use core-knowledge during build, but ensure the automation runs without it. No runtime reads of storage-map, schemas, or any core-knowledge files. Use env vars for all connection details.
 2. **Create new automations** in `Test/{task_id}/` only. Never create tasks directly in Production.
 3. **Shared code** belongs in `shared/`. Reference it from task implementations; do not duplicate.
-4. **Logs** should be written to `logs/` (or the path in `AUTOMATION_LOG_DIR`). See `storage-registry/data-dictionary.md` §2 in core-knowledge for log format (at build time).
-5. **Deployment** is manual: copy a validated task from `Test/{task_id}/` to `Production/{task_id}/` after Phase 3 validation passes.
+4. **Logs** should be written to `logs/` (or the path in `AUTOMATION_LOG_DIR`). Log field semantics come from the `file_log` entity in core-knowledge `data-dictionary.yaml` (at build time).
+5. **Deployment** uses core-knowledge: `node scripts/deploy-task.js <task_id>` after Phase 3 validation (see `docs/operational-workflows.md` §4).
 
 See **core-knowledge** for schemas, storage maps, task registry, and agent workflow instructions.
