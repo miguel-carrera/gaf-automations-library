@@ -58,3 +58,7 @@ Published shared libraries use the `<name>_v<n.n.n>` naming convention (for exam
 5. **Deployment** uses core-knowledge: `node scripts/deploy-task.js <task_id>` after Phase 3 validation (see `docs/operational-workflows.md` §4).
 
 See **core-knowledge** for schemas, storage maps, task registry, and agent workflow instructions.
+
+## License
+
+Copyright 2025 Miguel Carrera. Licensed under the [Apache License 2.0](LICENSE).
