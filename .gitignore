@@ -18,6 +18,9 @@ yarn.lock
 tokens/
 secrets/
 
+# Shared client secrets (copy from config.example.json per client)
+shared/clients/**/config.json
+
 # Log files (automation run logs)
 logs/
 
